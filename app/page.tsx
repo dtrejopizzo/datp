@@ -1,13 +1,13 @@
 export default function Home() {
   return (
-    <main className="flex min-h-screen max-h-screen">
-      <div className="flex-1 p-10 space-y-7 text-base leading-7 overflow-hidden">
+    <main className="flex items-center">
+      <div className="flex-1 p-10 space-y-7 text-base leading-7">
         <h1 className="text-xl font-semibold">David Alejandro Trejo Pizzo</h1>
 
         <p>
           I am David. Electronic engineer, mathematician in training, and researcher
           with a deep passion for physics, mathematics, and the frontier where
-          science meets engineering. I think in equations and build in code.
+          science meets engineering.
         </p>
 
         <p>
@@ -20,8 +20,8 @@ export default function Home() {
         </p>
 
         <p>
-          This site is a public notebook. Above are four sections: ventures,
-          academic work, notes, and other things that do not fit neatly elsewhere.
+          This site is a public notebook. Above are five sections: ventures,
+          academic work, notes, readings, and other things that do not fit neatly elsewhere.
           It is meant to work like a logbook, not a showcase.
         </p>
 
@@ -36,11 +36,11 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="flex-1 flex items-start justify-center p-4 overflow-hidden">
+      <div className="flex-1 flex items-center justify-center p-4">
         <img
           src="/ceros-riemann.png"
           alt="Non-trivial zeros of the Riemann zeta function"
-          className="max-h-[70%] max-w-[70%] object-contain"
+          className="max-h-[60vh] max-w-[70%] object-contain"
         />
       </div>
     </main>
