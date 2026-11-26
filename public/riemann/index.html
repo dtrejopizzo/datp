@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof map: the Riemann hypothesis along the rows of Weil's proof</title>
+<meta name="description" content="Interactive map of a proof of the Riemann hypothesis following the rows of Weil's proof for curves: the logical chain of each paper, with statements, proofs and references.">
+<script>(function(){try{var q=/[?&]theme=(light|dark)/.exec(location.search),t=q?q[1]:localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo" aria-hidden="true">ζ</span>
+    <div>
+      <h1>Proof map</h1>
+      <p>The Riemann hypothesis along the rows of Weil's proof</p>
+    </div>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a result or a stage…" autocomplete="off" aria-label="Search">
+    <div class="seg" id="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-theme-set="system" aria-pressed="false">System</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="side" aria-label="Proof tree">
+    <div class="sidehead">
+      <span class="label">The chain</span>
+      <button id="collapse" type="button" class="ghost">Collapse all</button>
+    </div>
+    <div id="treewrap">
+      <div id="results" hidden></div>
+      <div id="tree" role="tree"></div>
+    </div>
+  </section>
+  <aside id="panel" aria-live="polite">
+    <div id="crumbs"></div>
+    <div id="detail"><p class="muted">Select an item to see its statement and where it sits in the proof.</p></div>
+  </aside>
+</main>
+<footer>
+  <span id="stats"></span>
+  <span class="legend"><i class="dot k-paper"></i>paper <i class="dot k-section"></i>stage <i class="dot k-theorem"></i>definition or result</span>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="rich.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
