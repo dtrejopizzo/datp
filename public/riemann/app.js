@@ -33,22 +33,37 @@ const paperLinks = no => { const L = links[no] || {};
   const pdf = L.pdf ? `<a class="btn primary" href="${esc(L.pdf)}" target="_blank" rel="noopener">Read the paper (PDF)</a>` : '';
   const gh = L.github ? `<a class="btn" href="${esc(L.github)}" target="_blank" rel="noopener">Folder on GitHub</a>` : '';
   return `<p class="links">${pdf}${gh}${!pdf && !gh ? '<span class="muted">Paper ' + esc(no) + ': link coming soon</span>' : ''}</p>`; };
-const volumeLinks = () => { const L = links['58'] || {}; if (!L.pdf && !L.github) return '';
-  const a = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
-  const parts = [a(L.pdf, 'PDF'), a(L.github, 'folder on GitHub'), a(L.notebook, 'notebook of numerical checks')].filter(Boolean).join(' · ');
-  return `<p class="links"><span class="muted">Row D in one volume, with complete proofs (Paper 58, 659 pages): ${parts}</span></p>`; };
-const EYEBROW = { root: 'The series', paper: 'Paper', guide: 'Start here', cgroup: 'Companion papers', cstep: 'Step', milestone: '', part: 'Stage' };
+const ext = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+/* "Theta (Paper 49): PDF · folder" for one companion */
+const paperRef = (no, long) => { const L = links[no] || {}, p = [ext(L.pdf, 'PDF'), ext(L.github, 'folder')].filter(Boolean).join(' · ');
+  return `${esc(SHORT['p' + no] || 'Paper ' + no)} (${long ? 'Paper ' : ''}${esc(no)})${p ? ': ' + p : ''}`; };
+/* where the proof of an input of the three theorems lies (r.proved), or the papers of the inputs of a stage or theorem (r.inputs) */
+const provedLine = n => { const r = n.r || {};
+  if (r.proved && r.proved.length) { const [first, ...rest] = r.proved;
+    return `<p class="proved">Proved in ${paperRef(first, true)}${rest.length ? ', with part of the proof in ' + rest.map(x => paperRef(x, true)).join(' and ') : ''}</p>`; }
+  if (r.inputs && r.inputs.length) { const lead = n.k === 'theorem' ? 'Deduced here from propositions proved in ' : n.k === 'cgroup' ? 'The papers: ' : 'Inputs proved in ';
+    return `<p class="proved">${lead}${r.inputs.map(x => paperRef(x, r.inputs.length === 1)).join('; ')}</p>`; }
+  return ''; };
+const EYEBROW = { root: 'The series', volume: 'Paper 58 · collected volume', paper: 'Paper', guide: 'Start here', cgroup: 'Companion papers', cstep: 'Step', milestone: '', part: 'Stage' };
 function chainDetail(n) {
   const r = n.r, h = [];
-  if (n.k === 'paper' || n.k === 'root' || n.k === 'guide') {
+  if (n.k === 'volume') {
+    const L = links['58'] || {};
+    h.push(`<p class="eyebrow">${EYEBROW.volume}</p><h2>${rti(n, r.full)}</h2>`);
+    h.push(`<p class="links">${L.pdf ? `<a class="btn primary" href="${esc(L.pdf)}" target="_blank" rel="noopener">Read the volume (PDF, 659 pages)</a>` : ''}${L.github ? `<a class="btn" href="${esc(L.github)}" target="_blank" rel="noopener">Folder on GitHub</a>` : ''}${L.notebook ? `<a class="btn" href="${esc(L.notebook)}" target="_blank" rel="noopener">Notebook of numerical checks</a>` : ''}</p>`);
+    h.push(card('Row D in one volume', `<div class="body rich">${rt(n, r.about)}</div>`));
+  } else if (n.k === 'paper' || n.k === 'root' || n.k === 'guide') {
     const [st, res] = countIn(n);
     h.push(`<p class="eyebrow">${n.k === 'paper' && r.no ? 'Paper ' + esc(r.no) : n.k === 'guide' ? 'Start here · Paper 57' : EYEBROW[n.k]}</p><h2>${rti(n, r.full || n.t)}</h2>`);
+    if (n.k === 'root' && r.guide) { const G = links['57'] || {};
+      h.push(`<section class="card start"><h3>Start here</h3><div class="body"><p>${rti(n, r.guide)}</p><p class="links">${G.pdf ? `<a class="btn primary" href="${esc(G.pdf)}" target="_blank" rel="noopener">Read the guide (PDF)</a>` : ''}${G.github ? `<a class="btn" href="${esc(G.github)}" target="_blank" rel="noopener">Folder on GitHub</a>` : ''}<a class="btn" data-go="guide" href="#guide">About the guide</a></p></div></section>`); }
     if (r.no) h.push(paperLinks(r.no));
-    if (n.k === 'root' || r.no === '46') h.push(volumeLinks());
-    if (n.k !== 'guide') h.push(tiles(n.k === 'root' ? [[12, 'papers'], [st, 'steps'], [res, 'definitions and results']] : [[st, 'steps'], [res, 'definitions and results']]));
+    if (r.no === '46') h.push(`<p class="proved">Paper 46 and its eight companions are also gathered in one document: <a class="go" data-go="volume" href="#volume">Row D in one volume</a> (Paper 58).</p>`);
+    if (n.k !== 'guide') h.push(tiles(n.k === 'root' ? [[12, 'papers'], [1, 'collected volume'], [st, 'steps'], [res, 'definitions and results']] : [[st, 'steps'], [res, 'definitions and results']]));
     h.push(card(n.k === 'root' ? 'The problem and the plan' : n.k === 'guide' ? 'The guide' : 'The paper', `<div class="body rich">${rt(n, r.about)}</div>`));
   } else if (KIND[n.k]) {
     h.push(`<p class="eyebrow">${esc(headOf(n))}${SHORT[n.w] && n.w.startsWith('p') ? ' · ' + SHORT[n.w] : ''}</p><h2>${rti(n, n.t)}</h2>`);
+    h.push(provedLine(n));
     if (r.statement) h.push(card('Statement', `<div class="body rich">${rt(n, r.statement)}</div>`, 'stmt'));
     if (r.why) h.push(card('Why it is needed', `<div class="body rich">${rt(n, r.why)}</div>`));
     if (r.proof) h.push(card(n.w.startsWith('p') ? 'Idea of the proof' : 'Proof', `<div class="body rich">${rt(n, r.proof)}</div>`));
@@ -60,6 +75,7 @@ function chainDetail(n) {
     const [st, res] = countIn(n);
     const eb = n.k === 'milestone' ? (SHORT[n.w] || '') : EYEBROW[n.k] || 'Stage';
     h.push(`<p class="eyebrow">${esc(eb)}</p><h2>${rti(n, n.t)}</h2>`);
+    h.push(provedLine(n));
     if (n.k === 'part' || n.k === 'cgroup') h.push(tiles([[st, 'steps'], [res, 'definitions and results']]));
     h.push(card(n.k === 'cstep' ? 'This step' : 'About', `<div class="body rich">${rt(n, r.about || '')}</div>`));
   }
@@ -75,7 +91,7 @@ function rowFor(node) {
   const row = document.createElement('div');
   row.className = 'row'; row.tabIndex = 0; row.setAttribute('role', 'treeitem');
   const has = node.count > 0;
-  const kcls = 'k-' + (node.kind === 'cgroup' ? 'part' : node.kind);
+  const kcls = 'k-' + (node.kind === 'cgroup' ? 'part' : node.kind === 'volume' ? 'paper' : node.kind);
   const kindLabel = headOf(node.n) ? `<span class="kind">${esc(headOf(node.n))}</span>` : '';
   row.innerHTML = `<span class="tw">${has ? '▸' : ''}</span><i class="dot ${kcls}"></i><span class="lab">${kindLabel}${rti(node.n, node.title)}</span>`;
   row.addEventListener('click', ev => { select(li); if (has) toggle(li); ev.stopPropagation(); });
@@ -140,7 +156,7 @@ function search(q) {
   const startAt = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '';
   open(li); select(li);
   { const all = [...byId.values()], res = all.filter(n => n.r && KIND[n.k]).length, st = all.filter(n => n.k === 'cstep').length;
-    $('#stats').textContent = `12 papers · ${fmt(st)} steps · ${fmt(res)} definitions and results`; }
+    $('#stats').textContent = `12 papers and one collected volume · ${fmt(st)} steps · ${fmt(res)} definitions and results`; }
   $('#collapse').addEventListener('click', () => { tree.querySelectorAll('li.open').forEach(x => { if (x !== li) close(x); }); });
   detail.addEventListener('click', ev => { const a = ev.target.closest('a[data-go]'); if (a && a.dataset.go) { revealTop(a.dataset.go); ev.preventDefault(); } });
   if (startAt && byId.has(startAt)) revealTop(startAt);

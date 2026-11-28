@@ -99,6 +99,10 @@ mark{background:var(--mark);color:inherit}
 a.btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid var(--input);color:var(--fg);background:var(--card);text-decoration:none;font-size:13px;font-weight:500}
 a.btn:hover{background:var(--hover)}
 a.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+p.proved{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--muted);font-size:13px}
+p.proved a{color:var(--accent)}
+.card.start{border-left:3px solid var(--primary)}
+.card.start .links{margin:10px 0 0}
 a.btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
 
 .rich{font-size:14.5px;line-height:1.7;max-width:76ch}
