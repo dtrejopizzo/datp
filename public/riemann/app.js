@@ -33,6 +33,10 @@ const paperLinks = no => { const L = links[no] || {};
   const pdf = L.pdf ? `<a class="btn primary" href="${esc(L.pdf)}" target="_blank" rel="noopener">Read the paper (PDF)</a>` : '';
   const gh = L.github ? `<a class="btn" href="${esc(L.github)}" target="_blank" rel="noopener">Folder on GitHub</a>` : '';
   return `<p class="links">${pdf}${gh}${!pdf && !gh ? '<span class="muted">Paper ' + esc(no) + ': link coming soon</span>' : ''}</p>`; };
+const volumeLinks = () => { const L = links['58'] || {}; if (!L.pdf && !L.github) return '';
+  const a = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  const parts = [a(L.pdf, 'PDF'), a(L.github, 'folder on GitHub'), a(L.notebook, 'notebook of numerical checks')].filter(Boolean).join(' · ');
+  return `<p class="links"><span class="muted">Row D in one volume, with complete proofs (Paper 58, 659 pages): ${parts}</span></p>`; };
 const EYEBROW = { root: 'The series', paper: 'Paper', guide: 'Start here', cgroup: 'Companion papers', cstep: 'Step', milestone: '', part: 'Stage' };
 function chainDetail(n) {
   const r = n.r, h = [];
@@ -40,6 +44,7 @@ function chainDetail(n) {
     const [st, res] = countIn(n);
     h.push(`<p class="eyebrow">${n.k === 'paper' && r.no ? 'Paper ' + esc(r.no) : n.k === 'guide' ? 'Start here · Paper 57' : EYEBROW[n.k]}</p><h2>${rti(n, r.full || n.t)}</h2>`);
     if (r.no) h.push(paperLinks(r.no));
+    if (n.k === 'root' || r.no === '46') h.push(volumeLinks());
     if (n.k !== 'guide') h.push(tiles(n.k === 'root' ? [[12, 'papers'], [st, 'steps'], [res, 'definitions and results']] : [[st, 'steps'], [res, 'definitions and results']]));
     h.push(card(n.k === 'root' ? 'The problem and the plan' : n.k === 'guide' ? 'The guide' : 'The paper', `<div class="body rich">${rt(n, r.about)}</div>`));
   } else if (KIND[n.k]) {

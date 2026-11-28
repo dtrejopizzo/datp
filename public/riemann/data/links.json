@@ -1,23 +1,73 @@
 {
-  "43": {"title": "A correspondence algebra and the Weil distribution on semilocal idele class groups",
-         "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/43-row-a-correspondence-algebra",
-         "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/43-row-a-correspondence-algebra/correspondence-algebra-idele-class-group.pdf"},
-  "44": {"title": "An arithmetic Frobenius family on semilocal idele class groups",
-         "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/44-row-b-arithmetic-family",
-         "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/44-row-b-arithmetic-family/arithmetic-frobenius-family-idele-class-group.pdf"},
-  "45": {"title": "An explicit formula for the trace on semilocal idele class groups",
-         "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/45-row-c-explicit-formula",
-         "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/45-row-c-explicit-formula/explicit-formula-trace-idele-class-group.pdf"},
-  "46": {"title": "The sign of the radial intersection form on the idele class group",
-         "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/46-row-d-sign-radial-intersection-form",
-         "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/46-row-d-sign-radial-intersection-form/sign-radial-intersection-form-idele-class-group.pdf"},
-  "49": {"title": "The Short Forms Theorem: theta lifts, complex multiplication and divisibility", "github": null, "pdf": null},
-  "50": {"title": "Elementary divisors of an edge Hecke operator on a Frobenius cycle", "github": null, "pdf": null},
-  "51": {"title": "The Spanning Theorem: the second moment of a Poincaré map", "github": null, "pdf": null},
-  "52": {"title": "The Spanning Theorem: sieve systems at the real and finite places and Siegel's step", "github": null, "pdf": null},
-  "53": {"title": "The Covolume Theorem: exchange identities and the determinant of a chain of theta lifts", "github": null, "pdf": null},
-  "54": {"title": "The Covolume Theorem: one theta lift, Hecke L-values and test forms of least valuation", "github": null, "pdf": null},
-  "55": {"title": "The Covolume Theorem: regular families of twists, Selmer groups and Ribet's method", "github": null, "pdf": null},
-  "56": {"title": "Explicit cup exponents for local Galois representations beyond the Fontaine–Laffaille range", "github": null, "pdf": null},
-  "57": {"title": "The Riemann hypothesis along the rows of Weil's proof: a guide to the series", "github": null, "pdf": null}
+  "43": {
+    "title": "A correspondence algebra and the Weil distribution on semilocal idele class groups",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/43-row-a-correspondence-algebra",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/43-row-a-correspondence-algebra/correspondence-algebra-idele-class-group.pdf"
+  },
+  "44": {
+    "title": "An arithmetic Frobenius family on semilocal idele class groups",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/44-row-b-arithmetic-family",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/44-row-b-arithmetic-family/arithmetic-frobenius-family-idele-class-group.pdf"
+  },
+  "45": {
+    "title": "An explicit formula for the trace on semilocal idele class groups",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/45-row-c-explicit-formula",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/45-row-c-explicit-formula/explicit-formula-trace-idele-class-group.pdf"
+  },
+  "46": {
+    "title": "The sign of the radial intersection form on the idele class group",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/46-row-d-sign-radial-intersection-form",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/46-row-d-sign-radial-intersection-form/sign-radial-intersection-form-idele-class-group.pdf"
+  },
+  "49": {
+    "title": "The Short Forms Theorem: theta lifts, complex multiplication and divisibility",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/49-short-forms-theorem-theta-lifts-complex-multiplication",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/49-short-forms-theorem-theta-lifts-complex-multiplication/short-forms-theorem-theta-lifts-complex-multiplication-divisibility.pdf"
+  },
+  "50": {
+    "title": "Elementary divisors of an edge Hecke operator on a Frobenius cycle",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/50-elementary-divisors-edge-hecke-operator",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/50-elementary-divisors-edge-hecke-operator/elementary-divisors-edge-hecke-operator-frobenius-cycle.pdf"
+  },
+  "51": {
+    "title": "The Spanning Theorem: the second moment of a Poincaré map",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/51-spanning-theorem-second-moment-poincare-map",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/51-spanning-theorem-second-moment-poincare-map/spanning-theorem-second-moment-poincare-map.pdf"
+  },
+  "52": {
+    "title": "The Spanning Theorem: sieve systems at the real and finite places and Siegel's step",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/52-sieve-systems-siegel-step",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/52-sieve-systems-siegel-step/spanning-theorem-sieve-systems-siegel-step.pdf"
+  },
+  "53": {
+    "title": "The Covolume Theorem: exchange identities and the determinant of a chain of theta lifts",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/53-covolume-theorem-exchange-identities-chain-determinant",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/53-covolume-theorem-exchange-identities-chain-determinant/covolume-theorem-exchange-identities-chain-determinant.pdf"
+  },
+  "54": {
+    "title": "The Covolume Theorem: one theta lift, Hecke L-values and test forms of least valuation",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/54-covolume-theorem-one-theta-lift-hecke-l-values",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/54-covolume-theorem-one-theta-lift-hecke-l-values/covolume-theorem-one-theta-lift-hecke-l-values.pdf"
+  },
+  "55": {
+    "title": "The Covolume Theorem: regular families of twists, Selmer groups and Ribet's method",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/55-covolume-theorem-regular-families-of-twists",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/55-covolume-theorem-regular-families-of-twists/covolume-theorem-regular-families-twists-selmer-ribet.pdf"
+  },
+  "56": {
+    "title": "Explicit cup exponents for local Galois representations beyond the Fontaine–Laffaille range",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/56-explicit-cup-exponents-local-galois-representations",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/56-explicit-cup-exponents-local-galois-representations/explicit-cup-exponents-local-galois-representations.pdf"
+  },
+  "57": {
+    "title": "The Riemann hypothesis along the rows of Weil's proof: a guide to the series",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/57-riemann-hypothesis-along-the-rows-of-weils-proof",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/57-riemann-hypothesis-along-the-rows-of-weils-proof/riemann-hypothesis-rows-weil-proof-guide.pdf"
+  },
+  "58": {
+    "title": "The sign of the radial intersection form on the idele class group: Row D in one volume, with complete proofs",
+    "github": "https://github.com/dtrejopizzo/riemann/tree/main/04-papers/58-row-d-sign-radial-intersection-form-complete-proofs",
+    "pdf": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/58-row-d-sign-radial-intersection-form-complete-proofs/sign-radial-intersection-form-idele-class-group-complete-proofs.pdf",
+    "notebook": "https://github.com/dtrejopizzo/riemann/blob/main/04-papers/58-row-d-sign-radial-intersection-form-complete-proofs/verification/row-d-verification.ipynb"
+  }
 }
